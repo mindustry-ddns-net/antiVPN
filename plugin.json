@@ -1,0 +1,7 @@
+{
+  "name": "Anti-VPN",
+  "author": "MDN",
+  "main": "net.ddns.mindustry.antiVPN.Main",
+  "description": "Prevent players from connecting with a VPN.",
+  "version": "0.1.0"
+}
