@@ -14,16 +14,17 @@ public class Events {
     private static IPLocateClient client;
 
     public static void load() {
-        arc.Events.on(EventType.PlayerJoin.class, Events::PlayerJoin);
+        arc.Events.on(EventType.PlayerConnect.class, Events::PlayerJoin);
     }
 
-    static void PlayerJoin(EventType.PlayerJoin event) {
+    static void PlayerJoin(EventType.PlayerConnect event) {
         if (event.player.admin()) {
             return;
         }
 
         if (apiToken.string().isEmpty()) {
             Log.warn("There is no token for the IPLocate.io API.");
+            return;
         } else if (!enabled.bool()) {
             return;
         } else if (!previousToken.equals(apiToken.string())) {
