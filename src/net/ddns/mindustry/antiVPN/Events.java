@@ -6,8 +6,7 @@ import io.iplocate.client.model.IPLocateResponse;
 import io.iplocate.client.model.PrivacyDetails;
 import mindustry.game.EventType;
 
-import static net.ddns.mindustry.antiVPN.Configs.apiToken;
-import static net.ddns.mindustry.antiVPN.Configs.enabled;
+import static net.ddns.mindustry.antiVPN.Configs.*;
 
 public class Events {
     private static String previousToken = "";
@@ -36,7 +35,7 @@ public class Events {
         IPLocateResponse lookupResult = client.lookup(event.player.ip());
         PrivacyDetails privacyDetails = lookupResult.getPrivacy();
 
-        if (privacyDetails.isVpn() || privacyDetails.isProxy()) {
+        if (privacyDetails.isVpn() || privacyDetails.isProxy() || (privacyDetails.isHosting() && kickHostingIP.bool())) {
             Log.info("Kicking @ / @ for potentially using a VPN.", event.player.ip(), event.player.uuid());
             event.player.kick("VPNs and proxies are not allowed. If you believe that this is a mistake, then " +
                     "contact us via Discord: [sky]https://discord.gg/6gaRWsp[]", 0);
