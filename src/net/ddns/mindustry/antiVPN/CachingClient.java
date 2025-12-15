@@ -23,11 +23,11 @@ public class CachingClient {
 
     public boolean lookup(String ip) {
         IPLocateResponse response = this.cache.get(ip);
-        Log.info("Cache lookup...");
+        Log.debug("Cache lookup...");
 
         try {
             if (!this.cache.containsKey(ip)) {
-                Log.info("Cache miss");
+                Log.debug("Cache miss");
                 response = this.client.lookup(ip);
 
                 this.cache.put(ip, response);
