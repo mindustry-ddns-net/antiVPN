@@ -1,16 +1,13 @@
 package net.ddns.mindustry.antiVPN;
 
 import arc.util.Log;
-import io.iplocate.client.IPLocateClient;
-import io.iplocate.client.model.IPLocateResponse;
-import io.iplocate.client.model.PrivacyDetails;
 import mindustry.game.EventType;
 
 import static net.ddns.mindustry.antiVPN.Configs.*;
 
 public class Events {
     private static String previousToken = "";
-    private static IPLocateClient client;
+    private static CachingClient client;
 
     public static void load() {
         arc.Events.on(EventType.PlayerConnect.class, Events::PlayerJoin);
@@ -28,17 +25,16 @@ public class Events {
             return;
         } else if (!previousToken.equals(apiToken.string())) {
             Log.debug("Token change detected. Updating IPLocate.io API token.");
-            client = new IPLocateClient(apiToken.string());
+            client = new CachingClient(apiToken.string());
             previousToken = apiToken.string();
         }
 
-        IPLocateResponse lookupResult = client.lookup(event.player.ip());
-        PrivacyDetails privacyDetails = lookupResult.getPrivacy();
+        boolean notAllowed = client.lookup(event.player.ip());
 
-        if (privacyDetails.isVpn() || privacyDetails.isProxy() || (privacyDetails.isHosting() && kickHostingIP.bool())) {
-            Log.info("Kicking @ / @ for potentially using a VPN.", event.player.ip(), event.player.uuid());
-            event.player.kick("VPNs and proxies are not allowed. If you believe that this is a mistake, then " +
-                    "contact us via Discord: [sky]https://discord.gg/6gaRWsp[]", 0);
+        if (notAllowed) {
+            Log.info("Kicking @ / @ for potentially anonymizing IP.", event.player.ip(), event.player.uuid());
+            event.player.kick("IP anonymization/abuse is not allowed. If you believe that this is a mistake, " +
+                    "then contact us via Discord: [sky]https://discord.gg/6gaRWsp[]", 60 * 1000);
         }
     }
 }
