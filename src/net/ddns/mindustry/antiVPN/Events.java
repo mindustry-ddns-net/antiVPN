@@ -4,6 +4,7 @@ import arc.util.Log;
 import mindustry.game.EventType;
 
 import static net.ddns.mindustry.antiVPN.Configs.*;
+import static net.ddns.mindustry.antiVPN.Main.ipWhitelist;
 
 public class Events {
     private static String previousToken = "";
@@ -14,7 +15,8 @@ public class Events {
     }
 
     static void PlayerJoin(EventType.PlayerConnect event) {
-        if (event.player.admin()) {
+        if (event.player.admin() || ipWhitelist.containsIp(event.player.ip())) {
+            Log.info(ipWhitelist.containsIp(event.player.ip()));
             return;
         }
 
