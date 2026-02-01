@@ -2,7 +2,6 @@ package net.ddns.mindustry.antiVPN;
 
 import arc.util.CommandHandler;
 import arc.util.Log;
-import mindustry.gen.Player;
 
 import static net.ddns.mindustry.antiVPN.Events.client;
 import static net.ddns.mindustry.antiVPN.Main.ipWhitelist;
