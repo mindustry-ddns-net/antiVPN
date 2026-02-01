@@ -46,4 +46,9 @@ public class CachingClient {
         PrivacyDetails privacy = response.getPrivacy();
         return (privacy.isAbuser() && !Configs.allowAbusers.bool()) || privacy.isHosting() || privacy.isAnonymous();
     }
+
+    public void clearCache() {
+        Log.warn("Clearing antiVPN cache!");
+        this.cache.clear();
+    }
 }

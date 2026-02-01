@@ -8,7 +8,7 @@ import static net.ddns.mindustry.antiVPN.Main.ipWhitelist;
 
 public class Events {
     private static String previousToken = "";
-    private static CachingClient client;
+    protected static CachingClient client;
 
     public static void load() {
         arc.Events.on(EventType.PlayerConnect.class, Events::PlayerJoin);
