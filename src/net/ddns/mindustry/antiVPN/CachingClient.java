@@ -44,8 +44,6 @@ public class CachingClient {
 
     public boolean checkResponse(IPLocateResponse response) {
         PrivacyDetails privacy = response.getPrivacy();
-        // why couldn't they provide a better api for this
-        return privacy.isAbuser() || privacy.isProxy() || privacy.isHosting() || privacy.isVpn() || privacy.isAnonymous()
-                || privacy.isIcloudRelay() || privacy.isTor();
+        return (privacy.isAbuser() && !Configs.allowAbusers.bool()) || privacy.isHosting() || privacy.isAnonymous();
     }
 }
