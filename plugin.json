@@ -3,5 +3,5 @@
   "author": "MDN",
   "main": "net.ddns.mindustry.antiVPN.Main",
   "description": "Prevent players from using IP anonymization.",
-  "version": "0.5.0"
+  "version": "0.5.1"
 }
