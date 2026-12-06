@@ -34,7 +34,8 @@ public class Events {
         boolean notAllowed = client.lookup(event.player.ip());
 
         if (notAllowed) {
-            Log.info("Kicking @ / @ for potentially anonymizing IP.", event.player.ip(), event.player.uuid());
+            Log.info("Kicking @ / @ / @ for potentially anonymizing IP.", event.player.ip(), event.player.uuid(),
+                    event.player.plainName());
             event.player.kick("IP anonymization/abuse is not allowed. If you believe that this is a mistake, " +
                     "then contact us via Discord: [sky]https://discord.gg/6gaRWsp[]", 60 * 1000);
         }
