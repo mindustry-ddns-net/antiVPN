@@ -5,8 +5,12 @@ import io.iplocate.client.IPLocateClient;
 import io.iplocate.client.exceptions.IPLocateException;
 import io.iplocate.client.model.IPLocateResponse;
 import io.iplocate.client.model.PrivacyDetails;
+import net.ddns.mindustry.antiVPN.config.PrivacyConfig;
+import net.ddns.mindustry.antiVPN.config.TomlConfig;
 
 import java.util.HashMap;
+
+import static net.ddns.mindustry.antiVPN.config.TomlConfig.privacyConfig;
 
 public class CachingClient {
     private IPLocateClient client;
@@ -25,6 +29,11 @@ public class CachingClient {
         IPLocateResponse response = this.cache.get(ip);
         Log.debug("Cache lookup...");
 
+        if (privacyConfig == null) {
+            Log.warn("Unable to check IP! No toml configuration exists for the antiVPN.");
+            return false;
+        }
+
         try {
             if (!this.cache.containsKey(ip)) {
                 Log.debug("Cache miss");
@@ -38,13 +47,13 @@ public class CachingClient {
             return false;
         }
 
-
         return checkResponse(response);
     }
 
     public boolean checkResponse(IPLocateResponse response) {
         PrivacyDetails privacy = response.getPrivacy();
-        return (privacy.isAbuser() && !Configs.allowAbusers.bool()) || privacy.isHosting() || privacy.isAnonymous();
+        PrivacyConfig privacyMask = PrivacyConfig.from(privacy);
+        return privacyMask.compare(privacyConfig) > Integer.MIN_VALUE;
     }
 
     public void clearCache() {

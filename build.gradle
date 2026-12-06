@@ -26,13 +26,18 @@ ext{
 }
 
 //java 8 backwards compatibility flag
-allprojects{
+//allprojects{
+//
+//    tasks.withType(JavaCompile).tap {
+//        configureEach {
+//            options.compilerArgs.addAll(['--release', '16'])
+//        }
+//    }
+//}
 
-    tasks.withType(JavaCompile).tap {
-        configureEach {
-            options.compilerArgs.addAll(['--release', '8'])
-        }
-    }
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
 }
 
 dependencies{
@@ -41,6 +46,7 @@ dependencies{
     annotationProcessor "com.github.Anuken:jabel:$jabelVersion"
 
     implementation 'io.iplocate:java-iplocate:1.0.0'
+    implementation 'com.moandjiezana.toml:toml4j:0.7.2'
 }
 
 jar{
