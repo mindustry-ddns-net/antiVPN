@@ -11,7 +11,7 @@ import static net.ddns.mindustry.antiVPN.Main.ipWhitelist;
 public class Events {
     private static String previousToken = "";
     protected static CachingClient client;
-    private static Random hexGenerator = new Random();
+    private static final Random hexGenerator = new Random();
 
     public static void load() {
         arc.Events.on(EventType.PlayerConnect.class, Events::PlayerJoin);
