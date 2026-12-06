@@ -26,5 +26,8 @@ public class ServerCommands {
         client.clearCache();
     }
 
-    public static void reloadConfig(String[] args) { TomlConfig.load(); }
+    public static void reloadConfig(String[] args) {
+        TomlConfig.load();
+        Log.info("Configuration reloaded.");
+    }
 }
