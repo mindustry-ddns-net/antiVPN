@@ -55,7 +55,7 @@ public class CachingClient {
 
     public boolean checkResponse(IPLocateResponse response) {
         PrivacyConfig privacyMask = PrivacyConfig.from(response);
-        return privacyMask.compare(privacyConfig) > Integer.MIN_VALUE;
+        return privacyMask.compareMask(privacyConfig) > Integer.MIN_VALUE;
     }
 
     public void clearCache() {

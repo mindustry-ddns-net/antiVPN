@@ -78,7 +78,14 @@ public class PrivacyConfig {
      * @param configMask The mask to compare against.
      * @return 0b0 if the current mask fits the other mask; otherwise, a value larger than 0b0.
      */
-    public int compare(PrivacyConfig configMask) {
+    public int compareMask(PrivacyConfig configMask) {
         return this.toMask() & configMask.toMask();
     }
+
+    /**
+     * Compares the current mask against another mask. Useful for comparing a config against a returned mask.
+     * @param configMask The mask to compare against.
+     * @return A `PrivacyConfig` object representing the values that are overlapping.
+     */
+    public PrivacyConfig compare(PrivacyConfig configMask) { return PrivacyConfig.from(this.compareMask(configMask)); }
 }
