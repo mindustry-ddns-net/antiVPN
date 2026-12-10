@@ -19,7 +19,7 @@ public class CachingClient {
         cache = new HashMap<>();
     }
 
-    public void change_token(String newToken) {
+    public void changeToken(String newToken) {
         client = new IPLocateClient(newToken);
     }
 
