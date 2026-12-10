@@ -4,9 +4,7 @@ import arc.util.Log;
 import io.iplocate.client.IPLocateClient;
 import io.iplocate.client.exceptions.IPLocateException;
 import io.iplocate.client.model.IPLocateResponse;
-import io.iplocate.client.model.PrivacyDetails;
 import net.ddns.mindustry.antiVPN.config.PrivacyConfig;
-import net.ddns.mindustry.antiVPN.config.TomlConfig;
 
 import java.util.HashMap;
 
@@ -25,13 +23,13 @@ public class CachingClient {
         client = new IPLocateClient(newToken);
     }
 
-    public boolean lookup(String ip) {
+    public IPLocateResponse lookup(String ip) {
         IPLocateResponse response = this.cache.get(ip);
-        Log.debug("Cache lookup...");
+        Log.debug("Cache verify...");
 
         if (privacyConfig == null) {
             Log.warn("Unable to check IP! No toml configuration exists for the antiVPN.");
-            return false;
+            return null;
         }
 
         try {
@@ -44,9 +42,14 @@ public class CachingClient {
         } catch (IPLocateException e) {
             Log.warn("An exception occurred: @", e.getMessage());
             Log.warn("Assuming valid IP.");
-            return false;
+            return null;
         }
 
+        return response;
+    }
+
+    public boolean verify(String ip) {
+        IPLocateResponse response = lookup(ip);
         return checkResponse(response);
     }
 

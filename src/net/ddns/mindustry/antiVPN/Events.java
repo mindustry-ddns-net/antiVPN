@@ -34,7 +34,7 @@ public class Events {
             previousToken = apiToken.string();
         }
 
-        boolean notAllowed = client.lookup(event.player.ip());
+        boolean notAllowed = client.verify(event.player.ip());
 
         if (notAllowed) {
             String id = Integer.toHexString(hexGenerator.nextInt());
