@@ -9,8 +9,7 @@ import static net.ddns.mindustry.antiVPN.Configs.*;
 import static net.ddns.mindustry.antiVPN.Main.ipWhitelist;
 
 public class Events {
-    private static String previousToken = "";
-    protected static CachingClient client;
+    protected static CachingClient client = new CachingClient(apiToken.string());
     private static final Random hexGenerator = new Random();
 
     public static void load() {
@@ -28,10 +27,6 @@ public class Events {
             return;
         } else if (!enabled.bool()) {
             return;
-        } else if (!previousToken.equals(apiToken.string())) {
-            Log.debug("Token change detected. Updating IPLocate.io API token.");
-            client = new CachingClient(apiToken.string());
-            previousToken = apiToken.string();
         }
 
         boolean notAllowed = client.verify(event.player.ip());
