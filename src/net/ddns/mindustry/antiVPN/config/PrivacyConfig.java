@@ -12,13 +12,13 @@ import io.iplocate.client.model.PrivacyDetails;
  * listed as "hosting" without actually being hosting, and vice versa. Hence, the need for the distinction.
  */
 public class PrivacyConfig {
-    Boolean abuser;
-    Boolean hosting;
-    Boolean icloudRelay;
-    Boolean proxy;
-    Boolean tor;
-    Boolean vpn;
-    Boolean hostingAsn;
+    public Boolean abuser;
+    public Boolean hosting;
+    public Boolean icloudRelay;
+    public Boolean proxy;
+    public Boolean tor;
+    public Boolean vpn;
+    public Boolean hostingAsn;
 
     public PrivacyConfig(Boolean abuser, Boolean hosting, Boolean icloudRelay, Boolean proxy, Boolean tor, Boolean vpn,
                          Boolean hostingAsn) {
