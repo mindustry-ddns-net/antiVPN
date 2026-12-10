@@ -1,5 +1,6 @@
 package net.ddns.mindustry.antiVPN.config;
 
+import io.iplocate.client.model.IPLocateResponse;
 import io.iplocate.client.model.PrivacyDetails;
 
 /**
@@ -7,6 +8,8 @@ import io.iplocate.client.model.PrivacyDetails;
  * Although "abuser" isn't privacy per se, it's still there for conciseness.
  * Bogon is excluded since it's not expected that an IP will be bogon. If you have players that are connecting with a
  * bogon IP, then you have larger issues to worry about.
+ * `hostingAsn` and `hosting` are the same in the sense that they represent the same idea; however, an IP block may be
+ * listed as "hosting" without actually being hosting, and vice versa. Hence, the need for the distinction.
  */
 public class PrivacyConfig {
     Boolean abuser;
@@ -15,25 +18,44 @@ public class PrivacyConfig {
     Boolean proxy;
     Boolean tor;
     Boolean vpn;
+    Boolean hostingAsn;
 
-    public PrivacyConfig(Boolean abuser, Boolean hosting, Boolean icloudRelay, Boolean proxy, Boolean tor, Boolean vpn) {
+    public PrivacyConfig(Boolean abuser, Boolean hosting, Boolean icloudRelay, Boolean proxy, Boolean tor, Boolean vpn,
+                         Boolean hostingAsn) {
         this.abuser = abuser;
         this.hosting = hosting;
         this.icloudRelay = icloudRelay;
         this.proxy = proxy;
         this.tor = tor;
         this.vpn = vpn;
+        this.hostingAsn = hostingAsn;
     }
 
-    public static PrivacyConfig from(PrivacyDetails privacyDetails) {
+    public static PrivacyConfig from(IPLocateResponse ipDetails) {
+        PrivacyDetails privacyDetails = ipDetails.getPrivacy();
         return new PrivacyConfig(
                 privacyDetails.isAbuser(),
                 privacyDetails.isHosting(),
                 privacyDetails.isIcloudRelay(),
                 privacyDetails.isProxy(),
                 privacyDetails.isTor(),
-                privacyDetails.isVpn()
+                privacyDetails.isVpn(),
+                ipDetails.getAsn().getType().equals("hosting")
         );
+    }
+
+    public static PrivacyConfig from(int flags) {
+        int maskValue = 0;
+
+        boolean abuser = ((flags >> maskValue++) % 2) == 1;
+        boolean hosting = ((flags >> maskValue++) % 2) == 1;
+        boolean icloudRelay = ((flags >> maskValue++) % 2) == 1;
+        boolean proxy = ((flags >> maskValue++) % 2) == 1;
+        boolean tor = ((flags >> maskValue++) % 2) == 1;
+        boolean vpn = ((flags >> maskValue++) % 2) == 1;
+        boolean hostingAsn = ((flags >> maskValue) % 2) == 1;
+
+        return new PrivacyConfig(abuser, hosting, icloudRelay, proxy, tor, vpn, hostingAsn);
     }
 
     public int toMask() {
@@ -45,7 +67,8 @@ public class PrivacyConfig {
         mask += (this.icloudRelay? 1 : 0)   << maskValue++;
         mask += (this.proxy? 1 : 0)         << maskValue++;
         mask += (this.tor? 1 : 0)           << maskValue++;
-        mask += (this.vpn? 1 : 0)           << maskValue;
+        mask += (this.vpn? 1 : 0)           << maskValue++;
+        mask += (this.hostingAsn? 1 : 0)    << maskValue;
 
         return mask;
     }
