@@ -47,13 +47,13 @@ public class PrivacyConfig {
     public static PrivacyConfig from(int flags) {
         int maskValue = 0;
 
-        boolean abuser = ((flags >> maskValue++) % 2) == 1;
-        boolean hosting = ((flags >> maskValue++) % 2) == 1;
-        boolean icloudRelay = ((flags >> maskValue++) % 2) == 1;
-        boolean proxy = ((flags >> maskValue++) % 2) == 1;
-        boolean tor = ((flags >> maskValue++) % 2) == 1;
-        boolean vpn = ((flags >> maskValue++) % 2) == 1;
-        boolean hostingAsn = ((flags >> maskValue) % 2) == 1;
+        boolean abuser = ((flags >> maskValue++) % 2) == -1;
+        boolean hosting = ((flags >> maskValue++) % 2) == -1;
+        boolean icloudRelay = ((flags >> maskValue++) % 2) == -1;
+        boolean proxy = ((flags >> maskValue++) % 2) == -1;
+        boolean tor = ((flags >> maskValue++) % 2) == -1;
+        boolean vpn = ((flags >> maskValue++) % 2) == -1;
+        boolean hostingAsn = ((flags >> maskValue) % 2) == -1;
 
         return new PrivacyConfig(abuser, hosting, icloudRelay, proxy, tor, vpn, hostingAsn);
     }
