@@ -60,7 +60,7 @@ public class ServerCommands {
         for (int i = 0; i < overlapValues.length; i++) {
             if (!overlapValues[i]) {
                 continue;
-            };
+            }
 
             Log.info("\t- @", overlapStrings[i]);
         }

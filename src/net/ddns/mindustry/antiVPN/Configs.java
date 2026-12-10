@@ -12,9 +12,7 @@ public class Configs {
 
     public static void load() {
         apiToken = new Administration.Config("antiVpnToken", "The token for the IPLocate.io API.",
-                "", () -> {
-            client.changeToken(apiToken.toString());
-        });
+                "", () -> client.changeToken(apiToken.toString()));
         enabled = new Administration.Config("antiVpnEnabled", "Whether the anti-VPN is enabled or " +
                 "not.", true);
         cacheLifetime = new Administration.Config("cache-lifetime", "The lifetime of the cache.",

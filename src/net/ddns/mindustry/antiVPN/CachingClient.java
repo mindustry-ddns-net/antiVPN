@@ -10,8 +10,6 @@ import java.sql.Timestamp;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.format.DateTimeParseException;
-import java.time.temporal.ChronoUnit;
-import java.time.temporal.TemporalUnit;
 import java.util.HashMap;
 
 import static net.ddns.mindustry.antiVPN.Configs.cacheLifetime;
@@ -21,7 +19,7 @@ public class CachingClient {
     private IPLocateClient client;
     private final HashMap<String, CacheObject> cache;
 
-    public static record CacheObject(
+    public record CacheObject(
             Timestamp timestamp,
             IPLocateResponse response
     ) {}
