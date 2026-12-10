@@ -6,13 +6,25 @@ import io.iplocate.client.exceptions.IPLocateException;
 import io.iplocate.client.model.IPLocateResponse;
 import net.ddns.mindustry.antiVPN.config.PrivacyConfig;
 
+import java.sql.Timestamp;
+import java.time.Duration;
+import java.time.Instant;
+import java.time.format.DateTimeParseException;
+import java.time.temporal.ChronoUnit;
+import java.time.temporal.TemporalUnit;
 import java.util.HashMap;
 
+import static net.ddns.mindustry.antiVPN.Configs.cacheLifetime;
 import static net.ddns.mindustry.antiVPN.config.TomlConfig.privacyConfig;
 
 public class CachingClient {
     private IPLocateClient client;
-    private final HashMap<String, IPLocateResponse> cache;
+    private final HashMap<String, CacheObject> cache;
+
+    public static record CacheObject(
+            Timestamp timestamp,
+            IPLocateResponse response
+    ) {}
 
     CachingClient(String token) {
         client = new IPLocateClient(token);
@@ -24,7 +36,6 @@ public class CachingClient {
     }
 
     public IPLocateResponse lookup(String ip) {
-        IPLocateResponse response = this.cache.get(ip);
         Log.debug("Cache verify...");
 
         if (privacyConfig == null) {
@@ -35,14 +46,32 @@ public class CachingClient {
         try {
             if (!this.cache.containsKey(ip)) {
                 Log.debug("Cache miss");
-                response = this.client.lookup(ip);
+                IPLocateResponse response = this.client.lookup(ip);
 
-                this.cache.put(ip, response);
+                this.cache.put(ip, new CacheObject(Timestamp.from(Instant.now()), response));
             }
         } catch (IPLocateException e) {
             Log.warn("An exception occurred: @", e.getMessage());
             Log.warn("Assuming valid IP.");
             return null;
+        }
+
+        CacheObject object = this.cache.get(ip);
+        IPLocateResponse response = object.response;
+
+        Duration lifetime;
+
+        try {
+            lifetime = Duration.parse(cacheLifetime.string());
+        } catch (DateTimeParseException e) {
+            Log.err("Cannot parse cache-lifetime config. Please ensure that it is valid!");
+            Log.err(e);
+            lifetime = Duration.ZERO.plusDays(365);
+        }
+
+        if (object.timestamp.before(Timestamp.from(Instant.now().minus(lifetime)))) {
+            this.cache.remove(ip);
+            response = lookup(ip); // recursion jumpscare
         }
 
         return response;
