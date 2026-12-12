@@ -16,6 +16,22 @@ public class IpWhitelist {
         Core.settings.putJson(settingsName, this.whitelist);
     }
 
+    public void removeSubnet(String subnet) {
+        for (String candidate : this.whitelist) {
+            if (!candidate.startsWith(subnet)) {
+                continue;
+            }
+
+            this.whitelist.remove(candidate);
+        }
+
+        Core.settings.putJson(settingsName, this.whitelist);
+    }
+
+    public ObjectSet<String> getSubnets() {
+        return new ObjectSet<>(this.whitelist);
+    }
+
     public boolean containsIp(String ip) {
         for (String subnet : this.whitelist) {
             if (ip.startsWith(subnet)) {
