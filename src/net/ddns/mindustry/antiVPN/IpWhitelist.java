@@ -11,8 +11,8 @@ public class IpWhitelist {
         this.whitelist = Core.settings.getJson(settingsName, ObjectSet.class, ObjectSet::new);
     }
 
-    public void addIp(String ip) {
-        this.whitelist.add(ip);
+    public void addSubnet(String subnet) {
+        this.whitelist.add(subnet);
         Core.settings.putJson(settingsName, this.whitelist);
     }
 

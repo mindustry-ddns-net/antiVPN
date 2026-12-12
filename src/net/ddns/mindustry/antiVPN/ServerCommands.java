@@ -53,7 +53,7 @@ public class ServerCommands {
 
         switch (action) {
             case ADD:
-                ipWhitelist.addIp(subnet);
+                ipWhitelist.addSubnet(subnet);
                 Log.info("Added @ to the subnet whitelist.", subnet);
                 return;
             case REMOVE:
