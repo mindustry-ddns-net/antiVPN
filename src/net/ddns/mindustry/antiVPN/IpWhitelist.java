@@ -4,7 +4,7 @@ import arc.Core;
 import arc.struct.ObjectSet;
 
 public class IpWhitelist {
-    ObjectSet whitelist;
+    ObjectSet<String> whitelist;
     final String settingsName = "ip-whitelist";
 
     public IpWhitelist() {
@@ -17,6 +17,12 @@ public class IpWhitelist {
     }
 
     public boolean containsIp(String ip) {
-        return this.whitelist.contains(ip);
+        for (String subnet : this.whitelist) {
+            if (ip.startsWith(subnet)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 }
