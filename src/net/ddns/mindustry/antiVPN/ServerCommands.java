@@ -1,5 +1,6 @@
 package net.ddns.mindustry.antiVPN;
 
+import arc.struct.ObjectSet;
 import arc.util.CommandHandler;
 import arc.util.Log;
 import io.iplocate.client.model.IPLocateResponse;
@@ -11,9 +12,17 @@ import static net.ddns.mindustry.antiVPN.Main.ipWhitelist;
 import static net.ddns.mindustry.antiVPN.config.TomlConfig.privacyConfig;
 
 public class ServerCommands {
+    private enum WhitelistAction {
+        ADD,
+        REMOVE,
+        LIST
+    }
+
     public static void load(CommandHandler handler) {
-        handler.register("whitelist-ip", "<ip>", "Whitelists an IP subnet for the antiVPN.",
-                ServerCommands::whitelistIp);
+        handler.register("ip-whitelist", "<add/remove/list> [subnet]", "Add/remove subnets from " +
+                        "the whitelist. Also allows you to list all subnets that are whitelisted.",
+                ServerCommands::updateWhitelist);
+
         handler.register("clear-vpn-cache", "Clears the anti-VPN caches.", ServerCommands::clearCaches);
         handler.register("reload-antivpn-config", "Reloads the configuration file for the antiVPN.",
                 ServerCommands::reloadConfig);
@@ -21,10 +30,39 @@ public class ServerCommands {
                 "conflicts if the IP does conflict with the configuration.", ServerCommands::verify);
     }
 
-    public static void whitelistIp(String[] args) {
-        String ip = args[0];
-        ipWhitelist.addIp(ip);
-        Log.info("Whitelisted IP @", ip);
+    public static void updateWhitelist(String[] args) {
+        String actionString = args[0];
+        String subnet = "";
+        WhitelistAction action;
+
+        try {
+            action = WhitelistAction.valueOf(actionString.strip().toUpperCase());
+        } catch (IllegalArgumentException e) {
+            Log.err("Invalid option. See `help ip-whitelist` for additional information.");
+            return;
+        }
+
+        if (action != WhitelistAction.LIST) {
+            subnet = args[1];
+        }
+
+        switch (action) {
+            case ADD:
+                ipWhitelist.addIp(subnet);
+                Log.info("Added @ to the subnet whitelist.", subnet);
+                return;
+            case REMOVE:
+                ipWhitelist.removeSubnet(subnet);
+                Log.info("Removed all @ subnets from the subnet whitelist.", subnet);
+                return;
+            case LIST:
+                ObjectSet<String> subnets = ipWhitelist.getSubnets();
+
+                Log.info("Whitelisted subnets:");
+                for (String value : subnets) {
+                    Log.info("\t- @", value);
+                }
+        }
     }
 
     public static void clearCaches(String[] args) {
