@@ -43,6 +43,11 @@ public class ServerCommands {
         }
 
         if (action != WhitelistAction.LIST) {
+            if (args.length != 2) {
+                Log.err("Not enough parameters. See `help ip-whitelist` for help.");
+                return;
+            }
+
             subnet = args[1];
         }
 
@@ -67,6 +72,7 @@ public class ServerCommands {
 
     public static void clearCaches(String[] args) {
         client.clearCache();
+        Log.info("Cleared caches.");
     }
 
     public static void reloadConfig(String[] args) {
